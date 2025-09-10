@@ -1,163 +1,92 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BRAT — Chà bá</title>
+  <title>BRAT — Charli XCX-inspired</title>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;600;800&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg1: #0f0c29;
-      --bg2: #302b63;
-      --accent: #ff3d81;
-      --neon: #7efff5;
+      --bg:#05010a; --accent:#ff2d9c; --neon:#7efff5; --panel:#111018;
     }
     *{box-sizing:border-box}
-    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial}
-    body{
-      background: radial-gradient(circle at 10% 10%, rgba(255,61,129,0.08), transparent 8%),
-                  linear-gradient(120deg,var(--bg1),var(--bg2));
-      color:#fff;display:flex;align-items:center;justify-content:center;padding:40px;
-    }
-    .card{
-      width:100%;max-width:1100px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));
-      border-radius:24px;padding:48px;backdrop-filter:blur(6px);box-shadow:0 10px 40px rgba(2,6,23,0.6);
-      display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;
-    }
-    .hero{
-      padding:12px;
-    }
-    .logo{font-family:Anton,Impact,Arial;letter-spacing:4px;font-size:110px;line-height:0.85;margin:0;
-      background:linear-gradient(90deg,var(--accent),#ffd86b,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent;
-      text-transform:uppercase;filter:drop-shadow(0 8px 30px rgba(0,0,0,0.6));
-      position:relative;display:inline-block;transform:skewX(-6deg);
-    }
-    /* extra big on small screens */
-    @media (max-width:900px){
-      .card{grid-template-columns:1fr;}
-      .logo{font-size:88px}
-    }
-    .subtitle{margin-top:8px;font-weight:600;color:rgba(255,255,255,0.9)}
-    .desc{margin-top:16px;color:rgba(255,255,255,0.78);line-height:1.5}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#05010a,#12041a);display:flex;align-items:center;justify-content:center}
 
-    /* right column */
-    .panel{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:16px;padding:20px}
-    .panel h3{margin:0 0 12px 0;font-size:20px}
-    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,61,129,0.12);color:var(--accent);font-weight:700;margin-right:8px}
+    /* phone-like mockup: 360x365 as requested */
+    .mockphone{width:360px;height:365px;border-radius:28px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.00));box-shadow:0 20px 60px rgba(0,0,0,0.6);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.04)}
 
-    .cta{display:flex;gap:12px;margin-top:14px}
-    .btn{border:0;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer}
-    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.08);color:inherit}
-    .btn-glow{background:linear-gradient(90deg,var(--accent),#ff9a00);color:#111;box-shadow:0 8px 24px rgba(255,61,129,0.18);}
+    .header{display:flex;align-items:center;gap:10px}
+    .logo{font-family:Anton,Impact,Arial;letter-spacing:3px;font-size:64px;line-height:0.85;margin:0;background:linear-gradient(90deg,var(--accent),#ffd86b,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent;transform:skewX(-6deg);display:inline-block}
+    .sub{font-weight:700;color:rgba(255,255,255,0.9);font-size:12px;text-transform:uppercase}
 
-    /* neon outline around word */
-    .logo-wrap{position:relative;display:inline-block}
-    .logo-wrap::after{
-      content:'';position:absolute;inset:-12px;border-radius:14px;filter:blur(28px);opacity:0.45;
-      background:linear-gradient(90deg,var(--accent),var(--neon));z-index:-1;
-    }
+    .panel{margin-top:8px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px}
+    .desc{font-size:13px;color:rgba(255,255,255,0.8);line-height:1.35}
 
-    /* glitch animation */
-    .logo.glitch{position:relative}
-    .logo.glitch::before,.logo.glitch::after{
-      content:attr(data-text);position:absolute;left:0;top:0;right:0;bottom:0;
-      clip-path:polygon(0 0,100% 0,100% 33%,0 33%);
-      opacity:0.8}
-    .logo.glitch::before{transform:translate(-6px,-3px);color:#ff3d81;mix-blend-mode:screen;animation:glitch-anim 2.5s infinite linear}
-    .logo.glitch::after{transform:translate(6px,6px);color:#7efff5;mix-blend-mode:screen;opacity:0.6;animation:glitch-anim2 3.1s infinite linear}
-    @keyframes glitch-anim{0%{clip-path:polygon(0 0,100% 0,100% 3%,0 3%)}10%{clip-path:polygon(0 10%,100% 10%,100% 13%,0 13%)}20%{clip-path:polygon(0 30%,100% 30%,100% 33%,0 33%)}30%{clip-path:polygon(0 0,100% 0,100% 6%,0 6%)}100%{clip-path:polygon(0 0,100% 0,100% 3%,0 3%)}}
-    @keyframes glitch-anim2{0%{clip-path:polygon(0 70%,100% 70%,100% 73%,0 73%)}25%{clip-path:polygon(0 50%,100% 50%,100% 53%,0 53%)}50%{clip-path:polygon(0 30%,100% 30%,100% 33%,0 33%)}100%{clip-path:polygon(0 70%,100% 70%,100% 73%,0 73%)}}
+    .controls{display:flex;gap:8px;margin-top:10px}
+    .btn{flex:1;padding:8px 10px;border-radius:10px;border:0;font-weight:800;cursor:pointer}
+    .btn-glow{background:linear-gradient(90deg,var(--accent),#ff9a00);color:#0a0610}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit}
 
-    /* footer */
-    .meta{margin-top:18px;font-size:13px;color:rgba(255,255,255,0.6)}
+    /* Charli-ish aesthetic accents */
+    .tag{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,45,156,0.12);color:var(--accent);font-weight:700;font-size:12px}
 
-    /* floating confetti canvas */
-    #confetti{position:absolute;inset:0;pointer-events:none}
+    /* huge neon BRAT centered overlay */
+    .bigcenter{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);pointer-events:none}
+    .bigcenter .big{font-family:Anton,Impact,Arial;font-size:96px;line-height:0.86;text-transform:uppercase;background:linear-gradient(90deg,var(--accent),#ffd86b,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(0,0,0,0.6));transform:skewX(-6deg)}
+    .bigcenter .big.glitch{position:relative}
+    .bigcenter .big.glitch::before,.bigcenter .big.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;right:0;bottom:0;opacity:0.85}
+    .bigcenter .big.glitch::before{color:var(--accent);transform:translate(-6px,-4px);mix-blend-mode:screen;filter:blur(0.6px)}
+    .bigcenter .big.glitch::after{color:var(--neon);transform:translate(6px,6px);mix-blend-mode:screen;opacity:0.6}
+
+    .footer{position:absolute;left:18px;bottom:12px;font-size:11px;color:rgba(255,255,255,0.6)}
+
+    /* small responsive tweak if user opens on bigger screen */
+    @media (min-width:900px){ .mockphone{transform:scale(1.1)} }
   </style>
 </head>
 <body>
-  <canvas id="confetti" aria-hidden="true"></canvas>
-  <main class="card" role="main">
-    <section class="hero">
-      <div class="logo-wrap">
-        <h1 class="logo glitch" data-text="BRAT">BRAT</h1>
+  <div class="mockphone" role="main" aria-label="Charli XCX-inspired brat widget">
+    <div class="header">
+      <div>
+        <h1 class="logo">BRAT</h1>
+        <div class="sub">Charli XCX — inspired</div>
       </div>
-      <p class="subtitle">Chủ đề: BRAT — Chà bá style</p>
-      <p class="desc">Trang này dành cho khi bạn muốn "BRAT" — nổi bật, bướng bỉnh, cool. Từ "BRAT" được làm lớn, chói, có hiệu ứng glitch và ánh neon để thật <strong>chà bá</strong>. Nhấn nút dưới để thả confetti hoặc đổi màu nhanh.</p>
-      <div class="cta">
-        <button class="btn btn-glow" id="confettiBtn">Thả confetti!</button>
-        <button class="btn btn-ghost" id="toggleColor">Đổi màu</button>
+      <div style="margin-left:auto;align-self:flex-start">
+        <span class="tag">360 × 365</span>
       </div>
-      <p class="meta">Thiết kế nhẹ — HTML/CSS/JS thuần. Muốn mình xuất thành file .html để tải về không?</p>
-    </section>
+    </div>
 
-    <aside class="panel" aria-labelledby="panelTitle">
-      <h3 id="panelTitle">Một số style & tips</h3>
-      <div class="badges">
-        <span class="badge">Neon</span>
-        <span class="badge">Glitch</span>
-        <span class="badge">Responsive</span>
+    <div class="panel">
+      <p class="desc"><strong>BRAT — Charli XCX-inspired look</strong>. Bold, playful, slightly rebellious. This mockup is sized to <code>360×365</code> as requested and uses neon gradients, glitch echoes, and a pop music attitude in copy and styling. All content is in English.</p>
+      <div class="controls">
+        <button class="btn btn-glow" id="playPulse">Pulse</button>
+        <button class="btn btn-ghost" id="switchTheme">Switch color</button>
       </div>
-      <p style="margin-top:12px;color:rgba(255,255,255,0.78)">Bạn có thể: thay chữ BRAT thành nickname của bạn, thay font, hoặc thêm âm thanh khi nhấn nút. Mình có thể chỉnh theo màu/âm hưởng bạn muốn.</p>
-    </aside>
-  </main>
+    </div>
+
+    <div class="bigcenter" aria-hidden="true">
+      <div class="big" data-text="BRAT">BRAT</div>
+    </div>
+
+    <div class="footer">Made with a Charli XCX-inspired brat vibe • English copy</div>
+  </div>
 
   <script>
-    // Simple confetti particles (lightweight)
-    const canvas = document.getElementById('confetti');
-    const ctx = canvas.getContext('2d');
-    let W = canvas.width = innerWidth;
-    let H = canvas.height = innerHeight;
-    window.addEventListener('resize', () => { W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
-
-    function random(min,max){return Math.random()*(max-min)+min}
-    class Particle{
-      constructor(){
-        this.reset();
-      }
-      reset(){
-        this.x = random(0,W); this.y = random(-50,H/2);
-        this.w = this.h = random(6,14);
-        this.vx = random(-2,2); this.vy = random(1,6);
-        this.angle = random(0,360);
-        this.color = ['#ff3d81','#ffd86b','#7efff5','#8b5cf6'][Math.floor(random(0,4))];
-        this.life = random(60,180);
-      }
-      step(){
-        this.x += this.vx; this.y += this.vy; this.vy *= 1.01; this.life--; this.angle += 6;
-        if(this.y>H+50||this.life<=0) this.reset();
-      }
-      draw(){
-        ctx.save(); ctx.translate(this.x,this.y); ctx.rotate(this.angle*Math.PI/180);
-        ctx.fillStyle=this.color; ctx.fillRect(-this.w/2,-this.h/2,this.w,this.h);
-        ctx.restore();
-      }
-    }
-    const parts = Array.from({length:140},()=>new Particle());
-    let running = false;
-    function render(){
-      ctx.clearRect(0,0,W,H);
-      if(running){parts.forEach(p=>{p.step();p.draw();});}
-      requestAnimationFrame(render);
-    }
-    render();
-
-    document.getElementById('confettiBtn').addEventListener('click',()=>{
-      running = true; setTimeout(()=>running=false,2400);
-      // quick pulse on logo
-      const logo = document.querySelector('.logo');
-      logo.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:600,iterations:1});
+    // Interactive bits: pulse animation and theme toggle
+    const big = document.querySelector('.big');
+    document.getElementById('playPulse').addEventListener('click',()=>{
+      big.animate([
+        {transform:'translate(-50%,-50%) scale(1)'},
+        {transform:'translate(-50%,-50%) scale(1.08)'},
+        {transform:'translate(-50%,-50%) scale(1)'}
+      ],{duration:700,iterations:1,easing:'cubic-bezier(.2,.8,.2,1)'});
     });
 
-    // Quick color theme toggle
-    const colors = [ ['#ff3d81','#7efff5'], ['#36d1dc','#5b86e5'], ['#ff9a00','#ff3d81'] ];
-    let ci=0;
-    document.getElementById('toggleColor').addEventListener('click',()=>{
-      ci=(ci+1)%colors.length; document.documentElement.style.setProperty('--accent',colors[ci][0]); document.documentElement.style.setProperty('--neon',colors[ci][1]);
+    const themes = [ ['#ff2d9c','#7efff5'], ['#36d1dc','#5b86e5'], ['#ff9a00','#ff3d81'] ];
+    let idx=0;
+    document.getElementById('switchTheme').addEventListener('click',()=>{
+      idx=(idx+1)%themes.length; document.documentElement.style.setProperty('--accent',themes[idx][0]); document.documentElement.style.setProperty('--neon',themes[idx][1]);
     });
-
-    // small accessibility enhancement: allow space to trigger confetti
-    window.addEventListener('keydown',(e)=>{ if(e.code==='Space'){ e.preventDefault(); document.getElementById('confettiBtn').click(); } });
   </script>
 </body>
 </html>
