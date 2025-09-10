@@ -3,90 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BRAT — Charli XCX-inspired</title>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;600;800&display=swap" rel="stylesheet">
+  <title>brat — 360</title>
   <style>
-    :root{
-      --bg:#05010a; --accent:#ff2d9c; --neon:#7efff5; --panel:#111018;
+    body{
+      margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:#8ace00;font-family:'Arial Narrow',Arial,sans-serif;overflow:hidden;
     }
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#05010a,#12041a);display:flex;align-items:center;justify-content:center}
-
-    /* phone-like mockup: 360x365 as requested */
-    .mockphone{width:360px;height:365px;border-radius:28px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.00));box-shadow:0 20px 60px rgba(0,0,0,0.6);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.04)}
-
-    .header{display:flex;align-items:center;gap:10px}
-    .logo{font-family:Anton,Impact,Arial;letter-spacing:3px;font-size:64px;line-height:0.85;margin:0;background:linear-gradient(90deg,var(--accent),#ffd86b,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent;transform:skewX(-6deg);display:inline-block}
-    .sub{font-weight:700;color:rgba(255,255,255,0.9);font-size:12px;text-transform:uppercase}
-
-    .panel{margin-top:8px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px}
-    .desc{font-size:13px;color:rgba(255,255,255,0.8);line-height:1.35}
-
-    .controls{display:flex;gap:8px;margin-top:10px}
-    .btn{flex:1;padding:8px 10px;border-radius:10px;border:0;font-weight:800;cursor:pointer}
-    .btn-glow{background:linear-gradient(90deg,var(--accent),#ff9a00);color:#0a0610}
-    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit}
-
-    /* Charli-ish aesthetic accents */
-    .tag{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,45,156,0.12);color:var(--accent);font-weight:700;font-size:12px}
-
-    /* huge neon BRAT centered overlay */
-    .bigcenter{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);pointer-events:none}
-    .bigcenter .big{font-family:Anton,Impact,Arial;font-size:96px;line-height:0.86;text-transform:uppercase;background:linear-gradient(90deg,var(--accent),#ffd86b,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(0,0,0,0.6));transform:skewX(-6deg)}
-    .bigcenter .big.glitch{position:relative}
-    .bigcenter .big.glitch::before,.bigcenter .big.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;right:0;bottom:0;opacity:0.85}
-    .bigcenter .big.glitch::before{color:var(--accent);transform:translate(-6px,-4px);mix-blend-mode:screen;filter:blur(0.6px)}
-    .bigcenter .big.glitch::after{color:var(--neon);transform:translate(6px,6px);mix-blend-mode:screen;opacity:0.6}
-
-    .footer{position:absolute;left:18px;bottom:12px;font-size:11px;color:rgba(255,255,255,0.6)}
-
-    /* small responsive tweak if user opens on bigger screen */
-    @media (min-width:900px){ .mockphone{transform:scale(1.1)} }
+    h1{
+      font-size:35vw; /* full screen size */
+      font-weight:normal;
+      color:#000;
+      margin:0;
+      line-height:1;
+      animation:move 3s infinite ease-in-out;
+    }
+    @keyframes move {
+      0%,100% {transform:translateY(0);}
+      50% {transform:translateY(-20px);}
+    }
+    a.mv{
+      margin-top:5vh;font-size:8vw;color:#000;text-decoration:none;
+      opacity:0.9;transition:opacity 0.3s ease;font-family:'Arial Narrow',Arial,sans-serif;
+    }
+    a.mv:hover{opacity:1;text-decoration:underline}
   </style>
 </head>
 <body>
-  <div class="mockphone" role="main" aria-label="Charli XCX-inspired brat widget">
-    <div class="header">
-      <div>
-        <h1 class="logo">BRAT</h1>
-        <div class="sub">Charli XCX — inspired</div>
-      </div>
-      <div style="margin-left:auto;align-self:flex-start">
-        <span class="tag">360 × 365</span>
-      </div>
-    </div>
-
-    <div class="panel">
-      <p class="desc"><strong>BRAT — Charli XCX-inspired look</strong>. Bold, playful, slightly rebellious. This mockup is sized to <code>360×365</code> as requested and uses neon gradients, glitch echoes, and a pop music attitude in copy and styling. All content is in English.</p>
-      <div class="controls">
-        <button class="btn btn-glow" id="playPulse">Pulse</button>
-        <button class="btn btn-ghost" id="switchTheme">Switch color</button>
-      </div>
-    </div>
-
-    <div class="bigcenter" aria-hidden="true">
-      <div class="big" data-text="BRAT">BRAT</div>
-    </div>
-
-    <div class="footer">Made with a Charli XCX-inspired brat vibe • English copy</div>
-  </div>
-
-  <script>
-    // Interactive bits: pulse animation and theme toggle
-    const big = document.querySelector('.big');
-    document.getElementById('playPulse').addEventListener('click',()=>{
-      big.animate([
-        {transform:'translate(-50%,-50%) scale(1)'},
-        {transform:'translate(-50%,-50%) scale(1.08)'},
-        {transform:'translate(-50%,-50%) scale(1)'}
-      ],{duration:700,iterations:1,easing:'cubic-bezier(.2,.8,.2,1)'});
-    });
-
-    const themes = [ ['#ff2d9c','#7efff5'], ['#36d1dc','#5b86e5'], ['#ff9a00','#ff3d81'] ];
-    let idx=0;
-    document.getElementById('switchTheme').addEventListener('click',()=>{
-      idx=(idx+1)%themes.length; document.documentElement.style.setProperty('--accent',themes[idx][0]); document.documentElement.style.setProperty('--neon',themes[idx][1]);
-    });
-  </script>
+  <h1>brat</h1>
+  <a class="mv" href="https://youtu.be/YdA4f-FdC8M" target="_blank">360</a>
 </body>
 </html>
